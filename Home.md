@@ -1,4 +1,4 @@
-# Architecture of Ceylon
+## Architecture of Ceylon
 
 * Type checker
 * Compiler.
