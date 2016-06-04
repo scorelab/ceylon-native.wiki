@@ -10,6 +10,8 @@
 Ceylon module resolver jar,Ceylon runtime jar, and JBoss Modules jar.
 
 ### * Documentation compiler.
+<br>
+The documentation compiler takes as its input the model produced by the typechecker. It's job is to produce HTML documentation.
 
 ### * Language module.
 <br>
