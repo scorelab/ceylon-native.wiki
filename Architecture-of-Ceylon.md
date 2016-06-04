@@ -12,6 +12,20 @@ Includes.
 ### Compiler.
 <br> Compiler calls the type checker when it needed the syntax tree for compilation.This transform the Ceylon syntax tree that is produced by the typechecker to a Java syntax tree that is understood by javac.
 
+<br>These are the various major parts of the Ceylon compiler.
+
+* Runner commands (for now a few batch/shell scripts in ceylon/compiler-java/bin to start the compiler)
+* Parser (part of the ceylon/typechecker component, translates ceylon source into a ceylon tree)
+* Type checker (part of the ceylon/typechecker component, checks a ceylon tree and builds its model)
+* Model (part of the ceylon/model component, represents meta information about ceylon declarations and types)
+* Transformer (translates a ceylon tree and model into a java tree)
+* Model loader (translates compiled java and ceylon class files into a ceylon model)
+* Javac (does all the rest, including type checking java source, loading class files and turning java trees into bytecode)
+* Runtime (copy of the ceylon/typechecker runtime but coded in Java so we can use it without requiring the compiler to support all the features of the runtime)
+
+<br>
+The ceylon compiler is an extension of the Javac compiler, which handles both .java and .ceylon file
+
 ### Launcher and module run time.
 <br>Ceylon Launcher starts java and invoke module runtime.It has the dependencies over Ceylon language module,
 Ceylon module resolver jar,Ceylon runtime jar, and JBoss Modules jar.
